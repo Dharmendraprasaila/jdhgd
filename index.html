@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevX Developer Survey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="form-header">
+            <h1>DevX <span class="gradient-text">Insights</span></h1>
+            <p>Help us shape the future of developer tools. Your voice matters.</p>
+        </header>
+
+        <form id="surveyForm" class="glass-panel">
+            <!-- Section 1: Identity -->
+            <section class="form-section">
+                <h2>01. About You</h2>
+                <div class="input-group">
+                    <input type="text" id="fullName" name="fullName" placeholder=" " required>
+                    <label for="fullName">Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder=" " required>
+                    <label for="email">Work Email</label>
+                </div>
+                <div class="input-group">
+                    <select id="role" name="role" required>
+                        <option value="" disabled selected></option>
+                        <option value="frontend">Frontend Engineer</option>
+                        <option value="backend">Backend Engineer</option>
+                        <option value="fullstack">Fullstack Engineer</option>
+                        <option value="mobile">Mobile Developer</option>
+                        <option value="devops">DevOps / SRE</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <label for="role">Current Role</label>
+                </div>
+            </section>
+
+            <!-- Section 2: TEch Stack -->
+            <section class="form-section">
+                <h2>02. Tech Stack</h2>
+                <div class="checkbox-group">
+                    <p class="group-label">Primary Languages</p>
+                    <div class="options-grid">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="languages" value="javascript">
+                            <span class="checkmark"></span>
+                            JavaScript
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="languages" value="python">
+                            <span class="checkmark"></span>
+                            Python
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="languages" value="go">
+                            <span class="checkmark"></span>
+                            Go
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" name="languages" value="rust">
+                            <span class="checkmark"></span>
+                            Rust
+                        </label>
+                    </div>
+                </div>
+
+                <div class="range-group">
+                    <div class="range-header">
+                        <label for="experience">Years of Experience</label>
+                        <span id="experienceValue">0</span>
+                    </div>
+                    <input type="range" id="experience" name="experience" min="0" max="20" value="0">
+                </div>
+            </section>
+
+            <!-- Section 3: Feedback -->
+            <section class="form-section">
+                <h2>03. Feedback</h2>
+                <div class="input-group">
+                    <textarea id="challenges" name="challenges" placeholder=" " rows="4"></textarea>
+                    <label for="challenges">Biggest productivity bottleneck?</label>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="button" id="downloadBtn" class="btn btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Save as JSON
+                </button>
+                <button type="submit" class="btn btn-primary">Submit Survey</button>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Live Output Section -->
+            <div class="output-section">
+                <h3>Live Data Output</h3>
+                <pre id="jsonOutput">{}</pre>
+            </div>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
